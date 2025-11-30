@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水星：爱情的降温剂与沟通桥梁</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #E3DBC7;
+            font-family: 'Microsoft YaHei', 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .card-container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .card {
+            background-color: rgba(227, 219, 199, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(227, 219, 199, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, rgba(139, 119, 101, 0.9) 0%, rgba(160, 142, 124, 0.9) 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="rgba(255,255,255,0.1)" d="M50 30 L55 40 L65 40 L57 47 L60 57 L50 50 L40 57 L43 47 L35 40 L45 40 Z"/></svg>');
+            background-size: 100px 100px;
+            animation: twinkle 5s infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.1; }
+            100% { opacity: 0.3; }
+        }
+
+        .card-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            padding: 0 20px; /* 防止图片紧贴边缘 */
+            overflow: hidden;
+        }
+        
+        /* 修复重点：CSS 样式调整，不再强制宽度，而是自适应 */
+        .card-image {
+            width: auto;          /* 自动宽度 */
+            max-width: 100%;      /* 最大不超过容器 */
+            height: auto;         /* 高度自动，保持比例 */
+            max-height: 400px;    /* 限制最大高度 */
+            object-fit: contain;  /* 确保内容包含在框内 */
+            display: block;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: rgba(160, 142, 124, 0.1);
+            border-top: 1px solid rgba(160, 142, 124, 0.3);
+        }
+
+        .design-credit {
+            font-size: 14px;
+            color: #8b7765;
+            font-style: italic;
+        }
+
+        .save-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            background-color: #a08e7c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .save-btn:hover {
+            background-color: #8b7765;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .save-btn i {
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 30px;
+            color: #4a4a4a;
+        }
+
+        .section {
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .section h2 {
+            color: #8b7765;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid rgba(227, 219, 199, 0.6);
+            padding-bottom: 8px;
+        }
+
+        .section h2 i {
+            margin-right: 10px;
+            color: #a08e7c;
+        }
+
+        .section p, .section ul {
+            font-size: 16px;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .highlight {
+            background-color: rgba(160, 142, 124, 0.2);
+            border-left: 4px solid #a08e7c;
+            padding: 12px 15px;
+            margin: 15px 0;
+            font-weight: 500;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .couple-types {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .couple-type {
+            background-color: rgba(227, 219, 199, 0.4);
+            border-radius: 12px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid rgba(160, 142, 124, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .couple-type:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            background-color: rgba(227, 219, 199, 0.5);
+        }
+
+        .couple-type h3 {
+            color: #8b7765;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .couple-type h3 span {
+            margin-right: 8px;
+            font-size: 22px;
+        }
+
+        .sun-mercury {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .relation-type {
+            background-color: rgba(227, 219, 199, 0.4);
+            border-radius: 12px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid rgba(160, 142, 124, 0.5);
+        }
+
+        .relation-type h3 {
+            color: #8b7765;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .relation-type h3 span {
+            margin-right: 8px;
+            font-size: 22px;
+        }
+
+        .warning-box {
+            background-color: rgba(227, 219, 199, 0.4);
+            border: 2px solid rgba(180, 140, 120, 0.6);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box h3 {
+            color: #8b6655;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .warning-box h3 span {
+            margin-right: 8px;
+            font-size: 22px;
+        }
+
+        .wisdom-list {
+            background-color: rgba(227, 219, 199, 0.4);
+            border: 2px solid rgba(160, 142, 124, 0.6);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .wisdom-list h3 {
+            color: #8b7765;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .wisdom-list h3 span {
+            margin-right: 8px;
+            font-size: 22px;
+        }
+
+        .wisdom-list ul {
+            list-style-type: none;
+        }
+
+        .wisdom-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .wisdom-list li::before {
+            content: '🚦';
+            position: absolute;
+            left: 0;
+        }
+
+        .karma-chain {
+            background-color: rgba(227, 219, 199, 0.4);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #a08e7c;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-style: italic;
+            color: #8b7765;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(160, 142, 124, 0.6);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 20px;
+            }
+            
+            .couple-types, .sun-mercury {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+        <div class="card-container">
+        <div class="card" id="card-content">
+            <div class="card-header">
+                <h1>🌟 比较盘太阳水星相位：爱情「降温剂」与沟通桥梁 🌟</h1>
+            </div>
+            
+            <div class="card-image-container">
+                <!-- 确保图片路径正确，这里使用占位符供测试，请替换回你的 PIC/love.png -->
+                <img src="PIC/love.png" alt="Love Image" class="card-image">
+            </div>
+            
+            <div class="card-body">
+                <div class="section">
+                    <h2><i class="fas fa-temperature-low"></i> 1. 爱情绝缘体？水星的中性力量</h2>
+                    <p>合盘中，只要有重要水星相位，就会削弱金星、火星带来的情爱吸引力。</p>
+                    <p>情爱张力与水星能量成反比：话越多，爱的火花越少。</p>
+                    <div class="highlight">
+                        爱情金句：所有情爱关系的本质，都是「说越少话越好」。
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-home-heart"></i> 2. 谈得来 vs. 住一起：两码子事！</h2>
+                    <div class="couple-types">
+                        <div class="couple-type">
+                            <h3><span>💔</span> 热恋型伴侣</h3>
+                            <p>金星火星强，水星弱 → 情爱张力强，但「谈不来」难同居。</p>
+                        </div>
+                        <div class="couple-type">
+                            <h3><span>🏡</span> 生活型伴侣</h3>
+                            <p>水星相位和谐 → 超级谈得来，情爱虽弱，但适合长期共同生活。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-sun"></i> 3. 太阳 vs. 水星：谁是老大？</h2>
+                    <p>太阳永远是主導者！</p>
+                    <div class="sun-mercury">
+                        <div class="relation-type">
+                            <h3><span>👨‍🏫</span> 男太阳 + 女水星</h3>
+                            <p>男方欣赏女方才智，女方变得多话，但男方不觉得女方有「女人味」。</p>
+                        </div>
+                        <div class="relation-type">
+                            <h3><span>👩‍🏫</span> 女太阳 + 男水星</h3>
+                            <p>女方成主导者，男方觉得谈得来，但征服感无法发挥，话也变少。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-graduation-cap"></i> 4. 最佳关系模式：师生益友</h2>
+                    <p>太阳水星合相的本质是「教育与思想成长」。</p>
+                    <div class="highlight">
+                        最适合一起：学习、读书、讨论哲学，不适合：轰轰烈烈谈恋爱。
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-exclamation-triangle"></i> 5. 占星师的血泪警告</h2>
+                    <div class="warning-box">
+                        <h3><span>⚠️</span> 重要提醒</h3>
+                        <p>「我喜欢，所以非要结婚」是许多婚姻悲剧的起点！</p>
+                        <p>年轻时因为水星、金星、火星很合就结婚，婚后可能「闹得天翻地覆」。</p>
+                        <p>父母反对有时不是嫌贫爱富，而是看到了「个性缺陷」。</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-link"></i> 6. 业力连锁反应：从夫妻到亲子</h2>
+                    <div class="karma-chain">
+                        <p>夫妻冲突顶多十几年，但关系不好的父母，容易生出「太阳月亮严重克相」的小孩。</p>
+                        <p>不幸的童年模式，长大后会「复制」到自己的婚姻中。</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-lightbulb"></i> 7. 人生智慧箴言（必记！）</h2>
+                    <div class="wisdom-list">
+                        <ul>
+                            <li>恋爱可以，同居要谨慎！</li>
+                            <li>同居可以，结婚要谨慎！</li>
+                            <li>结婚可以，生小孩要更谨慎！</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-ruler-horizontal"></i> 8. 人际关系尺：亲疏有别是王道</h2>
+                    <p>聊占星很开心，不代表可以「一起做生意」或「借钱」。</p>
+                    <div class="highlight">
+                        很多社会悲剧，都是从「错把好友当全能伙伴」开始的。
+                    </div>
+                </div>
+                
+                <div class="footer-note">
+                    占星学仅供参考，人生抉择还需理性思考
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <div class="design-credit">
+                    designed by 12sign
+                </div>
+            </div>
+        </div>
+        
+        <div class="save-container">
+            <button class="save-btn" id="save-btn">
+                <i class="fas fa-download"></i>
+                保存为图片
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM加载完成');
+            
+            const saveBtn = document.getElementById('save-btn');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', function() {
+                    console.log('开始保存图片...');
+                    
+                    const card = document.getElementById('card-content');
+                    
+                    // 临时隐藏底部设计者信息
+                    const cardFooter = document.querySelector('.card-footer');
+                    const originalDisplay = cardFooter.style.display;
+                    cardFooter.style.display = 'none';
+                    
+                    const currentSaveBtn = document.getElementById('save-btn');
+                    currentSaveBtn.disabled = true;
+                    currentSaveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 生成中...';
+                    
+                    // 修复重点：html2canvas 配置
+                    html2canvas(card, {
+                        backgroundColor: '#E3DBC7',
+                        scale: 2, 
+                        logging: true, 
+                        useCORS: true, // 建议开启，以防图片加载问题
+                        allowTaint: true, 
+                        windowWidth: card.scrollWidth,
+                        windowHeight: card.scrollHeight,
+                        imageTimeout: 0, // 等待图片完全加载
+                        onclone: function(clonedDoc) {
+                            // 1. 隐藏按钮和不需要的元素
+                            const clonedSaveBtn = clonedDoc.getElementById('save-btn');
+                            if (clonedSaveBtn) clonedSaveBtn.style.display = 'none';
+                            
+                            const saveContainer = clonedDoc.querySelector('.save-container');
+                            if (saveContainer) saveContainer.style.display = 'none';
+                            
+                            // 2. 修复拉伸问题的关键：
+                            // 这里【删除】了原本强制设置 width=100% 的代码
+                            // 只保留最基本的显示属性
+                            const clonedImg = clonedDoc.querySelector('.card-image');
+                            if (clonedImg) {
+                                // 移除这行导致拉伸的代码: clonedImg.style.width = '100%'; 
+                                clonedImg.style.display = 'block';
+                                // 如果必须微调，可以设置 width: auto
+                                clonedImg.style.width = 'auto';
+                                clonedImg.style.maxWidth = '100%';
+                            }
+                        }
+                    }).then(canvas => {
+                        // 恢复显示
+                        cardFooter.style.display = originalDisplay;
+                        currentSaveBtn.disabled = false;
+                        currentSaveBtn.innerHTML = '<i class="fas fa-download"></i> 保存为图片';
+                        
+                        const link = document.createElement('a');
+                        link.download = '水星爱情卡片.png';
+                        link.href = canvas.toDataURL('image/png');
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        
+                        showNotification('图片保存成功！');
+                    }).catch(error => {
+                        cardFooter.style.display = originalDisplay;
+                        currentSaveBtn.disabled = false;
+                        currentSaveBtn.innerHTML = '<i class="fas fa-download"></i> 保存为图片';
+                        console.error(error);
+                        showNotification('保存图片失败，请重试！', 'error');
+                    });
+                });
+            }
+        });
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'notification ' + type;
+            notification.textContent = message;
+            
+            notification.style.position = 'fixed';
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.padding = '12px 20px';
+            notification.style.borderRadius = '4px';
+            notification.style.color = 'white';
+            notification.style.zIndex = '9999';
+            notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            
+            if (type === 'success') {
+                notification.style.backgroundColor = '#4CAF50';
+            } else {
+                notification.style.backgroundColor = '#f44336';
+            }
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    document.body.removeChild(notification);
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
